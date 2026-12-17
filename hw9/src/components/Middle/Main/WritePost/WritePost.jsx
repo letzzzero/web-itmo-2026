@@ -8,8 +8,8 @@ const WritePost = ({setPage, createPost}) => {
 
     const handleSubmit = (event) => {
         event.preventDefault()
-        const title = titleInputRef.current.value
-        const text = textInputRef.current.value
+        const title = titleInputRef.current.value.trim()
+        const text = textInputRef.current.value.trim()
         if (title.trim().length === 0 || text.trim().length === 0) {
             setError('Title or text can not be empty')
             return

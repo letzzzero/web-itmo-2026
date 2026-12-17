@@ -3,7 +3,7 @@ import React from 'react';
 const Footer = ({usersCount, postsCount}) => {
     return (
         <footer>
-            <a href="#">Codehorses</a> 2099 by Mike Mirzayanov
+            <a href="/" onClick={event => event.preventDefault()}>Codehorses</a> 2099 by Mike Mirzayanov
             <div>Users: {usersCount}    Posts: {postsCount}</div>
         </footer>
     );

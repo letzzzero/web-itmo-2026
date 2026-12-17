@@ -6,14 +6,14 @@ import ru from "../../../assets/img/ru.png";
 const Translations = () => {
     return (
         <>
-            <a href="/">
+            <a href="/" onClick={event => event.preventDefault()}>
                 <img src={logo} alt="Codeforces" title="Codeforces"/>
             </a>
             <div className="languages">
-                <a href="#">
+                <a href="/" onClick={event => event.preventDefault()}>
                     <img src={en} alt="In English" title="In English"/>
                 </a>
-                <a href="#">
+                <a href="/" onClick={event => event.preventDefault()}>
                     <img src={ru} alt="In Russian" title="In Russian"/>
                 </a>
             </div>

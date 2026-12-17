@@ -25,7 +25,7 @@ function App({users : usersData, postsData}) {
 
     const createPost = useCallback((post) => {
         setPosts((posts) => {
-            const maxId = Math.max(...posts.map((post) => post.id)) + 1
+            const maxId = Math.max(0, ...posts.map((post) => post.id)) + 1
             return [...posts, {...post, id: maxId, comments: []}]
         })
     }, [])
@@ -46,7 +46,7 @@ function App({users : usersData, postsData}) {
 
     const createUser = useCallback((user) => {
         setUsers((users) => {
-            const maxId = Math.max(...users.map((user) => user.id)) + 1
+            const maxId = Math.max(0, ...users.map((user) => user.id)) + 1
             return [...users, {...user, id: maxId}]
         })
     }, [])
@@ -59,7 +59,7 @@ function App({users : usersData, postsData}) {
             case 'users':
                 return (<User users={users}/>)
             case 'post':
-                return (<PostPage post={posts.find(post => post.id === currentPost)}
+                return (<PostPage key={currentPost} post={posts.find(post => post.id === currentPost)}
                                   users={users} createComment={createComment}
                                   user={user}
                 />)
@@ -69,8 +69,10 @@ function App({users : usersData, postsData}) {
                 return (<Register users={users} createUser={createUser} setPage={setPage}/>)
             case 'writePost':
                 return (<WritePost createPost={createPost} setPage={setPage}/>)
+            default:
+                return null
         }
-    }, [users, posts, currentPost, user])
+    }, [users, posts, currentPost, user, createComment, createPost, createUser, openPost])
 
     return (
         <div className="App">

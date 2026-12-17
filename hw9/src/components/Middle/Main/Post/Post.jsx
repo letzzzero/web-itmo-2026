@@ -6,7 +6,7 @@ const Post = ({post, openPost}) => {
         <article>
             <div className="title">
                 {openPost ?
-                    <a href="" onClick={(event) => {
+                    <a href="/" onClick={(event) => {
                         event.preventDefault()
                         openPost(post.id)
                     }}>{post.title}</a>

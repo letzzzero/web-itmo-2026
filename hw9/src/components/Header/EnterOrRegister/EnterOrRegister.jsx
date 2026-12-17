@@ -8,7 +8,7 @@ const EnterOrRegister = ({user, setUser, setPage}) => {
                 ?
                 <>
                     {user.name} {user.login}
-                    <a href="#" onClick={(event) => {
+                    <a href="/" onClick={(event) => {
                         setUser(null)
                         event.preventDefault()
                     }}>
@@ -17,11 +17,11 @@ const EnterOrRegister = ({user, setUser, setPage}) => {
                 </>
                 :
                 <>
-                    <a href="" onClick={(event) => {
+                    <a href="/" onClick={(event) => {
                         setPage('enter')
                         event.preventDefault()
                     }}>Enter</a>
-                    <a href="" onClick={(event) => {
+                    <a href="/" onClick={(event) => {
                         setPage('register')
                         event.preventDefault()
                     }}>Register</a>

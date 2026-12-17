@@ -1,13 +1,13 @@
-import React, {useRef, useState} from 'react';
+import React, {useState} from 'react';
 import Post from "../Post/Post"
+import Comment from "../Comment/Comment"
 
 const PostPage = ({post, users, user, createComment}) => {
-    const textInputRef = useRef(null)
     const [error, setError] = useState(null)
+    const [text, setText] = useState("")
 
     const handleSubmit = (event) => {
         event.preventDefault()
-        const text = textInputRef.current.value
         if (text.trim().length === 0) {
             setError('Text can not be empty')
             return
@@ -15,7 +15,7 @@ const PostPage = ({post, users, user, createComment}) => {
         createComment(
             post.id, {text: text, userId: user.id}
         )
-        textInputRef.current.value = ''
+        setText("")
         setError(null)
     }
 
@@ -25,12 +25,7 @@ const PostPage = ({post, users, user, createComment}) => {
             <h4>Comments</h4>
             {post.comments.map((comment) => {
                 const author = users.find(user => user.id === comment.userId)
-                return (
-                    <article key={comment.id}>
-                        <div className="information">Author: {author.name}</div>
-                        <div className="body">{comment.text}</div>
-                    </article>
-                )
+                return <Comment key={comment.id} comment={comment} author={author}/>
             })}
 
             {user ?
@@ -46,8 +41,10 @@ const PostPage = ({post, users, user, createComment}) => {
                             <textarea
                                 id="text"
                                 name="text"
-                                ref={textInputRef}
-                                onChange={() => setError(null)}
+                                value={text}
+                                onChange={event => {
+                                    setError(null)
+                                    setText(event.target.value)}}
                             />
                                 </div>
                             </div>

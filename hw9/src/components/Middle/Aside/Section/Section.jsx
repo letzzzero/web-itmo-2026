@@ -10,7 +10,7 @@ const Section = ({post, openPost}) => {
                 {post.text}
             </div>
             <div className="footer">
-                <a href="" onClick={(event) => {
+                <a href="/" onClick={(event) => {
                     event.preventDefault()
                     openPost(post.id)
                 }}>View all</a>

@@ -9,7 +9,7 @@ const Register = ({users, createUser, setPage}) => {
 
     const onRegister = useCallback(() => {
         const login = loginInputRef.current.value
-        const name = nameInputRef.current.value
+        const name = nameInputRef.current.value.trim()
 
         if (!/^[a-z]{3,16}$/.test(login)) {
             setError('Invalid login')
@@ -29,7 +29,7 @@ const Register = ({users, createUser, setPage}) => {
             })
             setPage('enter')
         }
-    }, [users])
+    }, [users, createUser, setPage])
 
     return (
         <div className="enter form-box">
@@ -39,13 +39,14 @@ const Register = ({users, createUser, setPage}) => {
                     event.preventDefault()
                     onRegister()
                 }}>
-                    <input type="hidden" name="action" value="enter"/>
+                    <input type="hidden" name="action" value="register"/>
                     <div className="field">
                         <div className="name">
                             <label htmlFor="login">Login</label>
                         </div>
                         <div className="value">
                             <input
+                                id="login"
                                 autoFocus
                                 name="login"
                                 ref={loginInputRef}
@@ -59,6 +60,7 @@ const Register = ({users, createUser, setPage}) => {
                         </div>
                         <div className="value">
                             <input
+                                id="name"
                                 name="name"
                                 type="text"
                                 ref={nameInputRef}
